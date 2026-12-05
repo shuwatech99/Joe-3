@@ -1,1 +1,233 @@
 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beauty Pride - Natural Moroccan Cosmetics</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#fffaf5; color:#222; }
+header { background:#1a1a1a; color:white; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; }
+header h1 { font-size:22px; color:#d4a017; }
+header h1 span { color:white; }
+nav a { color:white; text-decoration:none; margin:0 10px; font-weight:bold; font-size:14px; cursor:pointer; }
+nav a:hover { color:#d4a017; }
+.hero { background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('hero.jpg'); background-size:cover; background-position:center; height:420px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:white; padding:20px; }
+.hero h2 { font-size:36px; margin-bottom:10px; }
+.hero p { font-size:17px; max-width:600px; margin-bottom:20px; }
+.btn { background:#d4a017; color:white; border:none; padding:13px 25px; border-radius:25px; font-weight:bold; cursor:pointer; font-size:15px; }
+.btn2 { background:white; color:#222; border:none; padding:13px 25px; border-radius:25px; font-weight:bold; cursor:pointer; font-size:15px; margin-left:10px; }
+.section { padding:40px 20px; max-width:1200px; margin:auto; display:none; }
+.section.active { display:block; }
+.section h2 { text-align:center; font-size:28px; margin-bottom:10px; }
+.section p.sub { text-align:center; color:#777; margin-bottom:30px; }
+.features { display:flex; gap:15px; flex-wrap:wrap; justify-content:center; margin-bottom:30px; }
+.feature { background:white; padding:20px; border-radius:12px; width:220px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.08); }
+.feature b { color:#b8860b; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px; }
+.card { background:white; border-radius:12px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.1); cursor:pointer; }
+.card img { width:100%; height:200px; object-fit:cover; }
+.card-body { padding:15px; }
+.card-body h3 { font-size:16px; margin-bottom:5px; }
+.card-body p { color:#888; font-size:13px; margin-bottom:8px; }
+.price { color:#b8860b; font-weight:bold; }
+.card-body button { margin-top:10px; width:100%; background:#1a1a1a; color:white; border:none; padding:10px; border-radius:8px; cursor:pointer; }
+.about-box { background:white; padding:25px; border-radius:12px; line-height:1.7; box-shadow:0 2px 10px rgba(0,0,0,0.08); }
+.contact-box { background:#1a1a1a; color:white; padding:25px; border-radius:12px; text-align:center; }
+input, textarea { width:100%; padding:12px; margin:8px 0; border:1px solid #ddd; border-radius:8px; }
+footer { background:#111; color:#aaa; text-align:center; padding:20px; font-size:13px; }
+/* POPUP */
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:200; justify-content:center; align-items:center; padding:15px; }
+.modal-content { background:white; max-width:500px; width:100%; border-radius:15px; overflow:hidden; position:relative; animation:pop 0.3s ease; }
+@keyframes pop { from { transform:scale(0.9); opacity:0; } to { transform:scale(1); opacity:1; } }
+.modal-content img { width:100%; height:280px; object-fit:cover; }
+.modal-body { padding:20px; }
+.close { position:absolute; top:10px; right:15px; font-size:28px; cursor:pointer; color:white; background:rgba(0,0,0,0.5); width:35px; height:35px; text-align:center; border-radius:50%; line-height:35px; }
+.whatsapp { position:fixed; bottom:20px; right:20px; background:#25D366; color:white; width:55px; height:55px; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:28px; text-decoration:none; z-index:300; box-shadow:0 4px 12px rgba(0,0,0,0.3); }
+.cart-badge { background:#d4a017; color:white; border-radius:50%; padding:2px 7px; font-size:12px; }
+@media(max-width:600px){ .hero h2{font-size:26px;} nav a{margin:0 5px; font-size:12px;} }
+</style>
+</head>
+<body>
+
+<header>
+<h1>BEAUTY <span>PRIDE</span></h1>
+<nav>
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('shop')">Shop</a>
+<a onclick="showPage('about')">About</a>
+<a onclick="showPage('contact')">Contact</a>
+<a>Cart 🛒 <span class="cart-badge" id="cartCount">0</span></a>
+</nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="section active">
+<div class="hero">
+<h2>Organic & Natural Moroccan Cosmetics</h2>
+<p>Argan Oil, Prickly Pear, Clays and Herbal Treasures. Crafted in Morocco, Loved Worldwide.</p>
+<div>
+<button class="btn" onclick="showPage('shop')">SHOP NOW</button>
+<button class="btn2" onclick="shareSite()">SHARE 🔗</button>
+</div>
+</div>
+<br>
+<div class="features">
+<div class="feature"><b>100% Natural</b><br>Organic Ingredients</div>
+<div class="feature"><b>Private Label</b><br>Create Your Own Brand</div>
+<div class="feature"><b>Worldwide Delivery</b><br>DHL, FedEx, Aramex</div>
+<div class="feature"><b>Certified</b><br>Ecocert & USDA</div>
+</div>
+<h2 style="text-align:center;">Best Sellers</h2>
+<p class="sub">Tap any product to see details</p>
+<div class="grid" id="bestGrid"></div>
+</div>
+
+<!-- SHOP -->
+<div id="shop" class="section">
+<h2>Our Shop - All Products</h2>
+<p class="sub">30 Products From Our Catalogue | Minimum Order 50 Pieces For Wholesale</p>
+<div style="text-align:center; margin-bottom:20px;">
+<button class="btn" onclick="filterProducts('all')">All</button>
+<button class="btn2" onclick="filterProducts('Oil')">Oils</button>
+<button class="btn2" onclick="filterProducts('Soap')">Soaps</button>
+<button class="btn2" onclick="filterProducts('Mask')">Masks</button>
+<button class="btn2" onclick="filterProducts('Cream')">Creams</button>
+</div>
+<div class="grid" id="shopGrid"></div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section">
+<h2>About Beauty Pride</h2>
+<div class="about-box">
+<p>For over 13 years, we have been crafting organic cosmetics inspired by Moroccan traditions.</p><br>
+<p>We source the finest natural ingredients from Morocco - Argan oil, Prickly Pear Seed Oil, Rose Water, Ghassoul clay, and Aker Fassi.</p><br>
+<p><b>Our Promise:</b> 100% Natural, Certified Quality, Worldwide Shipping, Private Label Support.</p><br>
+<p>We help you create your own brand: Choose products, Add your logo, We produce and ship to you.</p>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+<h2>Contact Us</h2>
+<div class="contact-box">
+<p>📍 Agadir, Morocco</p>
+<p>📞 +212 642 534 333</p>
+<p>✉️ contact@beauty-pride.com</p><br>
+<input type="text" id="nameInput" placeholder="Your Name">
+<input type="text" id="msgInput" placeholder="Your Message - What product do you want?">
+<button class="btn" onclick="sendWhatsApp()">Send on WhatsApp</button>
+</div>
+</div>
+
+<footer>© 2026 Beauty Pride - Organic Moroccan Cosmetics | Made With Pride in Morocco</footer>
+
+<!-- POPUP MODAL -->
+<div id="productModal" class="modal" onclick="closeModal(event)">
+<div class="modal-content">
+<span class="close" onclick="closeModal2()">×</span>
+<img id="modalImg" src="">
+<div class="modal-body">
+<h2 id="modalTitle"></h2>
+<p id="modalDesc" style="color:#666; margin:10px 0;"></p>
+<p><b id="modalPrice" class="price"></b> | MOQ: 50 pcs</p><br>
+<button class="btn" onclick="addToCart()">Add To Cart 🛒</button>
+<button class="btn2" onclick="shareProduct()">Share This Product 🔗</button>
+</div>
+</div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/212642534333" target="_blank">💬</a>
+
+<script>
+let products = [
+{ id:1, name:"Pure Argan Oil 100ml", cat:"Oil", price:"$4.50", desc:"100% Pure Cold Pressed Argan Oil for Face, Hair & Body. Certified Organic.", img:"product1.jpg" },
+{ id:2, name:"Prickly Pear Seed Oil", cat:"Oil", price:"$12.00", desc:"Anti-aging, rich in Vitamin E. The most precious oil in Morocco.", img:"product2.jpg" },
+{ id:3, name:"Rose Water 250ml", cat:"Oil", price:"$2.00", desc:"100% Natural Rose Water. Refreshing, Hydrating, Toning.", img:"product3.jpg" },
+{ id:4, name:"Moroccan Black Soap Rose", cat:"Soap", price:"$2.80", desc:"Detox, Deep Cleansing, Whitening. With Rose.", img:"product4.jpg" },
+{ id:5, name:"Black Soap With Coffee", cat:"Soap", price:"$2.80", desc:"Anti-Cellulite, Exfoliating, Deep Cleansing.", img:"product5.jpg" },
+{ id:6, name:"Black Soap With Orange", cat:"Soap", price:"$2.80", desc:"Brightening, Purifying, Removes Dead Skin.", img:"product6.jpg" },
+{ id:7, name:"Ghassoul Clay Mask", cat:"Mask", price:"$3.50", desc:"Natural Clay for Face & Hair. Pore Cleansing.", img:"product7.jpg" },
+{ id:8, name:"Nila Powder Mask", cat:"Mask", price:"$5.50", desc:"Super Whitening & Lightening. Moroccan Beauty Secret.", img:"product8.jpg" },
+{ id:9, name:"Aker Fassi Lip Stain", cat:"Cream", price:"$3.40", desc:"Natural Lip & Cheek Stain. Long Lasting Color.", img:"product9.jpg" },
+{ id:10, name:"Shea Butter Argan Balm", cat:"Cream", price:"$5.80", desc:"Deep Moisturizing, Whitening, With Shea & Argan.", img:"product10.jpg" },
+{ id:11, name:"Argan Hair Serum", cat:"Oil", price:"$5.20", desc:"Repairs Dry Damaged Hair. Shine & Softness.", img:"product11.jpg" },
+{ id:12, name:"Rose Body Lotion", cat:"Cream", price:"$4.00", desc:"24 Hour Moisture, Vitamin C, Brightening.", img:"product12.jpg" },
+{ id:13, name:"Tabrima Scrub Powder", cat:"Mask", price:"$3.90", desc:"Herbal Skin Detox, Exfoliating, Whitening.", img:"product13.jpg" },
+{ id:14, name:"Oud Body Lotion", cat:"Cream", price:"$4.50", desc:"Luxurious Oud Scent, Nourishing & Whitening.", img:"product14.jpg" },
+{ id:15, name:"Jojoba Oil Cold Pressed", cat:"Oil", price:"$4.20", desc:"Moisturizing, Fades Fine Lines, Boosts Glow.", img:"product15.jpg" },
+{ id:16, name:"Aker Fassi Body Lotion", cat:"Cream", price:"$4.30", desc:"Nourishing, Hydrating, Softening Complexion.", img:"product16.jpg" },
+{ id:17, name:"Argan Black Soap Oud", cat:"Soap", price:"$3.00", desc:"Purifying, Detox, With Royal Oud.", img:"product17.jpg" },
+{ id:18, name:"Licorice Brightening Set", cat:"Cream", price:"$38.00", desc:"Face & Body Lightening Set. Detox & Unifying.", img:"product18.jpg" },
+{ id:19, name:"Argan Elixir Oil Coffee", cat:"Oil", price:"$4.40", desc:"Anti Cellulite, Stretch Marks Treatment.", img:"product19.jpg" },
+{ id:20, name:"Green Clay Mask Herbal", cat:"Mask", price:"$4.00", desc:"Lemon Verbena & Aloe. For Body & Face.", img:"product20.jpg" },
+{ id:21, name:"Sweet Almond Oil", cat:"Oil", price:"$3.80", desc:"Softening, For Sensitive Skin, Baby Safe.", img:"product21.jpg" },
+{ id:22, name:"Coconut Black Soap", cat:"Soap", price:"$3.20", desc:"Coconut & Vanilla. Deep Cleansing, Purifying.", img:"product22.jpg" },
+{ id:23, name:"Royal Oud Balm", cat:"Cream", price:"$5.60", desc:"Deep Moisturizing With Shea Butter & Argan.", img:"product23.jpg" },
+{ id:24, name:"Rose Face Serum", cat:"Oil", price:"$5.00", desc:"Anti-Aging, Brightening, With Rose Oil.", img:"product24.jpg" },
+{ id:25, name:"Nila Blue Face Mask", cat:"Mask", price:"$5.00", desc:"Cleansing, Whitening, Organic Blue Nila.", img:"product25.jpg" },
+{ id:26, name:"Argan Shampoo Set", cat:"Oil", price:"$8.50", desc:"Sulfate Free Shampoo + Conditioner With Argan.", img:"product26.jpg" },
+{ id:27, name:"Orange Blossom Water", cat:"Oil", price:"$2.20", desc:"Refreshing, Soothing, For Skin & Hair.", img:"product27.jpg" },
+{ id:28, name:"Saffron Face Cream", cat:"Cream", price:"$6.50", desc:"Luxury Cream, Brightening, Anti-Aging.", img:"product28.jpg" },
+{ id:29, name:"Moroccan Hammam Set", cat:"Soap", price:"$15.00", desc:"Complete Hammam Kit: Black Soap + Ghassoul + Glove.", img:"product29.jpg" },
+{ id:30, name:"Aker Fassi Cleansing Bar", cat:"Soap", price:"$2.50", desc:"Keeps Skin Soft & Smooth, Retains Moisture.", img:"product30.jpg" }
+];
+let cart = 0;
+let currentProduct = null;
+let currentFilter = 'all';
+
+function renderShop(filter) {
+  let grid = document.getElementById('shopGrid');
+  grid.innerHTML = '';
+  let list = products.filter(p => filter === 'all' || p.cat === filter);
+  list.forEach(p => {
+    grid.innerHTML += `<div class="card" onclick="openModal(${p.id})"><img src="${p.img}"><div class="card-body"><h3>${p.name}</h3><p>${p.cat} | Wholesale</p><div class="price">${p.price}</div><button>View Product</button></div></div>`;
+  });
+}
+function renderBest() {
+  let grid = document.getElementById('bestGrid');
+  grid.innerHTML = '';
+  products.slice(0,6).forEach(p => {
+    grid.innerHTML += `<div class="card" onclick="openModal(${p.id})"><img src="${p.img}"><div class="card-body"><h3>${p.name}</h3><p>${p.cat}</p><div class="price">${p.price}</div><button>View Product</button></div></div>`;
+  });
+}
+function filterProducts(cat) { currentFilter = cat; renderShop(cat); }
+function showPage(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function openModal(id) {
+  currentProduct = products.find(p => p.id === id);
+  document.getElementById('modalImg').src = currentProduct.img;
+  document.getElementById('modalTitle').innerText = currentProduct.name;
+  document.getElementById('modalDesc').innerText = currentProduct.desc;
+  document.getElementById('modalPrice').innerText = currentProduct.price;
+  document.getElementById('productModal').style.display = 'flex';
+}
+function closeModal(e) { if(e.target.id === 'productModal') document.getElementById('productModal').style.display = 'none'; }
+function closeModal2() { document.getElementById('productModal').style.display = 'none'; }
+function addToCart() { cart++; document.getElementById('cartCount').innerText = cart; alert('Added to cart! Total: ' + cart); }
+function shareProduct() {
+  let text = 'Check this product: ' + currentProduct.name + ' - ' + currentProduct.price + ' from Beauty Pride! ' + window.location.href;
+  if(navigator.share) { navigator.share({title:currentProduct.name, text:text, url:window.location.href}); } else { prompt('Copy this link to share:', text); }
+}
+function shareSite() {
+  if(navigator.share) { navigator.share({title:'Beauty Pride', text:'Check Beauty Pride - Natural Moroccan Cosmetics', url:window.location.href}); } else { prompt('Copy this link to share:', window.location.href); }
+}
+function sendWhatsApp() {
+  let name = document.getElementById('nameInput').value;
+  let msg = document.getElementById('msgInput').value;
+  let url = 'https://wa.me/212642534333?text=' + encodeURIComponent('Hi, I am ' + name + '. ' + msg);
+  window.open(url, '_blank');
+}
+renderShop('all');
+renderBest();
+</script>
+</body>
+</html>
+* check if it works.
